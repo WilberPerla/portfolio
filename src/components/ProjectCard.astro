@@ -1,0 +1,42 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import CoverGradient from '@components/CoverGradient.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  variant?: 'default' | 'featured';
+}
+const { project, variant = 'default' } = Astro.props;
+const { title, tagline, tags, cover, date } = project.data;
+const href = `/projects/${project.slug}`;
+const tagString = tags.join(',');
+const dateStr = date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+---
+<a
+  href={href}
+  class:list={[
+    'group block',
+    variant === 'featured' && 'md:grid md:grid-cols-[1.3fr_1fr] md:gap-14 md:items-center',
+  ]}
+  data-tags={tagString}
+>
+  <CoverGradient
+    palette={cover.palette}
+    title={title}
+    alt={cover.alt}
+    class={variant === 'featured' ? 'aspect-[4/3] rounded-sm' : 'aspect-[4/3] rounded-sm mb-4 transition-transform duration-300 group-hover:scale-[1.01]'}
+  />
+  <div class={variant === 'featured' ? 'mt-6 md:mt-0' : ''}>
+    <p class="mono-label mb-2">{dateStr} · {tags.slice(0, 2).join(' · ')}</p>
+    <h3 class:list={[variant === 'featured' ? 'font-serif text-3xl md:text-4xl mb-4 leading-tight' : 'font-serif text-xl mb-2']}>{title}</h3>
+    <p class="text-ink-muted text-sm md:text-base leading-relaxed max-w-prose">{tagline}</p>
+    {variant === 'featured' && (
+      <div class="mt-6 flex flex-wrap gap-2">
+        {tags.map((t) => <span class="tag">{t}</span>)}
+      </div>
+    )}
+    {variant === 'featured' && (
+      <p class="mt-6 inline-block border-b border-ink pb-0.5 text-sm font-medium">Read case study →</p>
+    )}
+  </div>
+</a>

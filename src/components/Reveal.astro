@@ -1,0 +1,11 @@
+---
+interface Props {
+  as?: string;
+  class?: string;
+  delay?: number;
+}
+const { as: Tag = 'div', class: className = '', delay = 0 } = Astro.props;
+---
+<Tag class={`reveal ${className}`} data-reveal style={delay ? `transition-delay:${delay}ms` : undefined}>
+  <slot />
+</Tag>
