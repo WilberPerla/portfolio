@@ -1,0 +1,19 @@
+---
+import type { PaletteName } from '@lib/schema';
+import { buildCoverSvg } from '@lib/palettes';
+
+interface Props {
+  palette: PaletteName;
+  title: string;
+  tagLine?: string;
+  class?: string;
+  alt: string;
+}
+
+const { palette, title, tagLine, class: className = '', alt } = Astro.props;
+const svg = buildCoverSvg({ palette, title, tagLine });
+const dataUrl = `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+---
+<div class={`relative overflow-hidden ${className}`} role="img" aria-label={alt}>
+  <img src={dataUrl} alt="" class="w-full h-full object-cover select-none" aria-hidden="true" loading="lazy" />
+</div>

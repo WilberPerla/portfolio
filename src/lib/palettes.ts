@@ -16,3 +16,47 @@ export const palettes: Record<PaletteName, PaletteColors> = {
   teal:   { from: '#cde0dc', via: '#7aa8a0', to: '#376a62', ink: '#0a2420' },
   stone:  { from: '#e5e0d8', via: '#a89c88', to: '#5a4e38', ink: '#221a0a' },
 };
+
+export interface CoverSvgOptions {
+  palette: PaletteName;
+  title: string;
+  tagLine?: string;
+  width?: number;
+  height?: number;
+}
+
+export function buildCoverSvg(opts: CoverSvgOptions): string {
+  const { from, via, to, ink } = palettes[opts.palette];
+  const width = opts.width ?? 1200;
+  const height = opts.height ?? 900;
+  const tag = opts.tagLine ?? '';
+  const title = escapeXml(opts.title);
+  const tagEsc = escapeXml(tag);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${from}"/>
+      <stop offset="55%" stop-color="${via}"/>
+      <stop offset="100%" stop-color="${to}"/>
+    </linearGradient>
+    <radialGradient id="h" cx="28%" cy="22%" r="60%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.22)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#g)"/>
+  <rect width="100%" height="100%" fill="url(#h)"/>
+  <text x="72" y="${height - 120}" fill="${ink}" font-family="Fraunces, Georgia, serif" font-size="76" font-weight="500" letter-spacing="-1.5">${title}</text>
+  ${tag ? `<text x="72" y="${height - 64}" fill="${ink}" font-family="ui-monospace, Menlo, monospace" font-size="22" opacity="0.7" letter-spacing="2">${tagEsc}</text>` : ''}
+</svg>`;
+}
+
+function escapeXml(s: string): string {
+  return s.replace(/[<>&"']/g, (c) => ({
+    '<': '&lt;',
+    '>': '&gt;',
+    '&': '&amp;',
+    '"': '&quot;',
+    "'": '&apos;',
+  }[c] as string));
+}
