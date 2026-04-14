@@ -4,7 +4,8 @@ date: 2022-11-09
 tagline: "An ongoing collection of interactive dashboards on Tableau Public, covering sales, demographics, and portfolio case studies."
 cover:
   palette: stone
-  alt: "Warm stone gradient cover for Tableau projects repository"
+  image: tableau-repository.jpg
+  alt: "Dark analytics dashboard on a laptop showing bar charts and KPI tiles"
 tags: ["Tableau", "Visualization"]
 tools: ["Tableau Public", "Tableau Desktop"]
 role: "Analyst"

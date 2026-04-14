@@ -4,7 +4,8 @@ date: 2023-07-29
 tagline: "A predictive model identifying Waze users most likely to churn, so retention programs can reach them before they uninstall."
 cover:
   palette: indigo
-  alt: "Deep indigo gradient cover for Waze churn prediction project"
+  image: waze-churn.jpg
+  alt: "Muted vintage world map showing continents and country borders"
 tags: ["Python", "ML", "Statistics"]
 tools: ["Python", "scikit-learn", "Pandas", "Matplotlib"]
 role: "Analyst"

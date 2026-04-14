@@ -4,7 +4,8 @@ date: 2023-06-07
 tagline: "Pulling live macroeconomic indicators from the Federal Reserve FRED API to track inflation, labor, and GDP trends in Python."
 cover:
   palette: amber
-  alt: "Warm amber gradient cover for FRED economic analysis project"
+  image: economic-analysis-fred.jpg
+  alt: "Red and green candlestick trading chart on a dark screen"
 tags: ["Python", "EDA", "Visualization"]
 tools: ["Python", "Pandas", "fredapi", "Matplotlib"]
 role: "Analyst"

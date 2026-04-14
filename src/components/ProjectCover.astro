@@ -1,0 +1,43 @@
+---
+import type { PaletteName } from '@lib/schema';
+import { buildCoverSvg } from '@lib/palettes';
+
+interface Props {
+  palette: PaletteName;
+  title: string;
+  tagLine?: string;
+  class?: string;
+  alt: string;
+  image?: string;
+  loading?: 'lazy' | 'eager';
+}
+
+const {
+  palette,
+  title,
+  tagLine,
+  class: className = '',
+  alt,
+  image,
+  loading = 'lazy',
+} = Astro.props;
+
+let src: string;
+if (image) {
+  src = image.startsWith('/') ? image : `/images/projects/${image}`;
+} else {
+  const svg = buildCoverSvg({ palette, title, tagLine });
+  src = `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}
+---
+<div class={`relative overflow-hidden bg-rule ${className}`}>
+  <img
+    src={src}
+    alt={alt}
+    class="w-full h-full object-cover select-none transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+    loading={loading}
+    decoding="async"
+    width="1600"
+    height="1200"
+  />
+</div>

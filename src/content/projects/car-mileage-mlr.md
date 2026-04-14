@@ -4,7 +4,8 @@ date: 2022-04-22
 tagline: "Multiple linear regression and ANOVA on the classic MPG dataset to model what actually drives fuel efficiency."
 cover:
   palette: slate
-  alt: "Cool slate gradient cover for Car Mileage regression project"
+  image: car-mileage-mlr.jpg
+  alt: "Open desert highway stretching toward distant mountains under a blue sky"
 tags: ["Python", "Statistics", "ML"]
 tools: ["Python", "statsmodels", "scikit-learn", "Pandas"]
 role: "Analyst"

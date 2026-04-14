@@ -4,7 +4,8 @@ date: 2022-02-24
 tagline: "A graphical analysis of Airbnb pricing, availability, and host behavior across the five New York boroughs."
 cover:
   palette: rose
-  alt: "Warm rose gradient cover for NYC Airbnb project"
+  image: nyc-airbnb.jpg
+  alt: "Times Square in New York City at dusk with illuminated billboards"
 tags: ["Python", "EDA", "Visualization"]
 tools: ["Python", "Pandas", "Seaborn", "Plotly"]
 role: "Analyst"

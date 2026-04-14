@@ -4,7 +4,8 @@ date: 2023-05-11
 tagline: "Profiling the Yelp dataset in pure SQL to extract business review insights without touching Python."
 cover:
   palette: teal
-  alt: "Deep teal gradient cover for Yelp SQL analysis project"
+  image: yelp-sql.jpg
+  alt: "Empty modern restaurant dining room with wooden tables and warm lighting"
 tags: ["SQL", "EDA"]
 tools: ["MySQL", "SQL"]
 role: "Analyst"

@@ -4,7 +4,8 @@ date: 2021-03-17
 tagline: "An EDA of 271k athlete records across 120 years of the Games, uncovering how geopolitics, Title IX, and host-country advantage reshaped Olympic outcomes."
 cover:
   palette: sage
-  alt: "Soft sage gradient cover for 120 Years of Olympic History project"
+  image: 120-years-olympic-history.jpg
+  alt: "Sprinter crouched in starting blocks on a red athletics track"
 tags: ["Python", "EDA", "Visualization"]
 tools: ["Python", "Pandas", "Matplotlib", "Seaborn", "Jupyter"]
 role: "Analyst"

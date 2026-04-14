@@ -10,6 +10,7 @@ const projects = defineCollection({
     cover: z.object({
       palette: Palette,
       alt: z.string(),
+      image: z.string().optional(),
     }),
     tags: z.array(Tag).min(1),
     tools: z.array(z.string()).default([]),
