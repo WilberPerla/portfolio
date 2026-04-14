@@ -1,0 +1,56 @@
+---
+import { ALL_TAGS } from '@lib/schema';
+---
+<div class="mb-10">
+  <p class="mono-label mb-3">Filter by tag</p>
+  <div id="project-filter" class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by tag">
+    <button type="button" class="tag filter-pill is-active" data-tag="__all">All</button>
+    {ALL_TAGS.map((tag) => (
+      <button type="button" class="tag filter-pill" data-tag={tag}>{tag}</button>
+    ))}
+  </div>
+</div>
+<style>
+  .filter-pill {
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .filter-pill.is-active {
+    background: #0a0a0a;
+    color: #fafaf9;
+    border-color: #0a0a0a;
+  }
+</style>
+<script>
+  function applyFilter(tag: string) {
+    const cards = document.querySelectorAll<HTMLAnchorElement>('[data-tags]');
+    for (const card of cards) {
+      const tags = (card.getAttribute('data-tags') ?? '').split(',');
+      const match = tag === '__all' || tags.includes(tag);
+      card.style.display = match ? '' : 'none';
+    }
+    document.querySelectorAll<HTMLButtonElement>('.filter-pill').forEach((p) => {
+      p.classList.toggle('is-active', p.dataset.tag === tag);
+    });
+  }
+
+  function init() {
+    const params = new URLSearchParams(window.location.search);
+    const initial = params.get('tag') ?? '__all';
+    applyFilter(initial);
+
+    document.querySelectorAll<HTMLButtonElement>('.filter-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tag = btn.dataset.tag ?? '__all';
+        applyFilter(tag);
+        const url = new URL(window.location.href);
+        if (tag === '__all') url.searchParams.delete('tag');
+        else url.searchParams.set('tag', tag);
+        history.replaceState({}, '', url);
+      });
+    });
+  }
+
+  if (document.readyState !== 'loading') init();
+  else document.addEventListener('DOMContentLoaded', init);
+</script>

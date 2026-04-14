@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@layouts/Base.astro';
+import ProjectCard from '@components/ProjectCard.astro';
+import ProjectFilter from '@components/ProjectFilter.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+---
+<Base
+  title="Selected Work"
+  description="All data analytics projects by Wilber Perla, filterable by tag."
+>
+  <section class="py-20 md:py-28">
+    <div class="wrap">
+      <p class="mono-label mb-4">Selected work</p>
+      <h1 class="font-serif text-4xl md:text-5xl mb-4 tracking-tighter">{projects.length} projects.</h1>
+      <p class="text-ink-muted max-w-prose mb-12">Each project links out to its original Kaggle notebook, Tableau viz, or source. Click any card for a short case study.</p>
+
+      <ProjectFilter />
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12">
+        {projects.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  </section>
+</Base>
