@@ -1,0 +1,133 @@
+---
+import Base from '@layouts/Base.astro';
+import Reveal from '@components/Reveal.astro';
+
+const roles = [
+  {
+    company: 'Ingenico',
+    location: 'Alpharetta, GA',
+    role: 'Data Warranty Analyst',
+    dates: 'Dec 2024 — Current',
+    bullets: [
+      'Built end-to-end reporting dashboards using hybrid SQL queries that merge SLA logic, escalations, and repair data, achieving 100% alignment with SSRS.',
+      'Led the transformation of warranty analytics across SAP, SQL Server, Salesforce, IRP, and Power BI, delivering real-time insights to 50+ global stakeholders.',
+      'Acted as key liaison between Business Operations, IT, and Support to troubleshoot data sync issues and ensure timely resolution.',
+    ],
+  },
+  {
+    company: 'Arida Asesores',
+    location: 'Remote, USA',
+    role: 'Data Analyst',
+    dates: 'Jan 2024 — Dec 2024',
+    bullets: [
+      'Rebuilt the data collection and management process using advanced SQL queries to improve data quality and accessibility.',
+      'Developed Tableau and Seaborn visual stories that translated complex analyses into decisions leadership could act on.',
+      'Identified trends, patterns, and correlations that shaped process improvements across cross-functional teams.',
+    ],
+  },
+  {
+    company: 'Webster Bank',
+    location: 'East Islip, NY',
+    role: 'Relationship Banker',
+    dates: 'Jan 2023 — Nov 2023',
+    bullets: [
+      'Integrated data analytics into daily banking operations, streamlining workflows and identifying efficiencies.',
+    ],
+  },
+];
+
+const skills = [
+  { group: 'Languages', items: ['Python', 'SQL', 'R', 'MATLAB'] },
+  { group: 'Visualization', items: ['Tableau', 'Power BI', 'Seaborn', 'Matplotlib', 'ggplot2'] },
+  { group: 'Databases & ERP', items: ['MySQL', 'SAP', 'Oracle', 'Salesforce'] },
+  { group: 'ML & Stats', items: ['scikit-learn', 'TensorFlow', 'SPSS', 'SAS', 'Stata'] },
+  { group: 'Business', items: ['Excel', 'QuickBooks', 'Financial Analysis'] },
+];
+
+const certs = [
+  'Advanced Google Data Analytics',
+  'Business Intelligence Professional',
+  'SQL for Data Science',
+  'Excel Microsoft',
+];
+---
+<Base
+  title="About"
+  description="About Wilber Perla — data analyst, Magna Cum Laude B.S. Business Analytics, Farmingdale State College. Based in New York and Atlanta."
+>
+  <section class="py-16 md:py-24">
+    <div class="wrap grid md:grid-cols-[320px_1fr] gap-14 items-start">
+      <Reveal>
+        <img src="/images/headshot.jpg" alt="Wilber Perla" class="w-full max-w-[320px] aspect-[4/5] object-cover rounded-sm" width="320" height="400" />
+      </Reveal>
+      <Reveal delay={120}>
+        <p class="mono-label mb-4">About</p>
+        <h1 class="font-serif text-4xl md:text-[3.25rem] leading-[1.05] tracking-tighter mb-8">Hi, I'm Wilber.</h1>
+        <div class="space-y-5 text-ink-muted max-w-prose leading-relaxed text-lg">
+          <p>I'm Wilber Perla, a data analyst who turns fragmented systems into reporting people trust.</p>
+          <p>At Ingenico I lead warranty analytics, rebuilding the reporting stack across SQL Server, SAP, Salesforce, IRP, and Power BI into a single source of truth that now serves more than fifty global stakeholders with audit-grade accuracy. My dashboards replaced manual SSRS reconciliation, closed long-standing data integrity gaps, and gave Operations, IT, and Support a shared view of SLAs, WIP, and shipping in real time.</p>
+          <p>Before Ingenico, I was a data analyst at Arida Asesores, where I rebuilt the data collection and management process in SQL and translated the results into Tableau and Seaborn stories that leadership actually used to make decisions. The throughline across both roles has been the same: find the trends hiding in the noise, prove them, and turn them into something a stakeholder can act on before lunch.</p>
+          <p>I hold a B.S. in Business Analytics with a minor in Economics from Farmingdale State College, Magna Cum Laude, alongside certifications in Advanced Google Data Analytics, Business Intelligence, and SQL for Data Science. I work primarily in Python, SQL, Tableau, and Power BI, with R, SAS, and SPSS in the rotation, and I'm happiest when a notebook turns into the chart that settles the argument.</p>
+        </div>
+        <div class="mt-10 flex flex-wrap gap-3">
+          <a href="/resume/WilberPerla_Resume_2026.pdf" class="btn" target="_blank" rel="noopener">Download Resume</a>
+          <a href="/#contact" class="btn btn-alt">Get in touch</a>
+        </div>
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="rule-top py-20">
+    <div class="wrap">
+      <h2 class="font-serif text-3xl md:text-4xl mb-12">Experience</h2>
+      <ol class="space-y-12">
+        {roles.map((r) => (
+          <li class="grid md:grid-cols-[220px_1fr] gap-6">
+            <div>
+              <p class="mono-label">{r.dates}</p>
+              <p class="text-sm text-ink-muted mt-1">{r.location}</p>
+            </div>
+            <div>
+              <h3 class="font-serif text-xl mb-1">{r.role}, <span class="text-ink-muted">{r.company}</span></h3>
+              <ul class="mt-3 list-disc pl-5 text-ink-muted space-y-2 max-w-prose">
+                {r.bullets.map((b) => <li>{b}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="rule-top py-20">
+    <div class="wrap">
+      <h2 class="font-serif text-3xl md:text-4xl mb-12">Skills</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
+        {skills.map((s) => (
+          <div>
+            <p class="mono-label mb-3">{s.group}</p>
+            <div class="flex flex-wrap gap-2">{s.items.map((i) => <span class="tag">{i}</span>)}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="rule-top py-20">
+    <div class="wrap">
+      <h2 class="font-serif text-3xl md:text-4xl mb-8">Education & certifications</h2>
+      <div class="grid md:grid-cols-2 gap-10 text-ink-muted max-w-prose">
+        <div>
+          <p class="mono-label mb-2">Education</p>
+          <p class="text-ink font-serif text-xl">Farmingdale State College</p>
+          <p>B.S. Business Analytics, Minor in Economics</p>
+          <p class="text-sm">Magna Cum Laude · Sigma Beta Delta Honor Society · 2× President's List · 4× Dean's List</p>
+        </div>
+        <div>
+          <p class="mono-label mb-2">Certifications</p>
+          <ul class="space-y-1">{certs.map((c) => <li>{c}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
