@@ -45,10 +45,31 @@ const skills = [
 ];
 
 const certs = [
-  'Advanced Google Data Analytics',
-  'Business Intelligence Professional',
-  'SQL for Data Science',
-  'Excel Microsoft',
+  {
+    name: 'Advanced Google Data Analytics',
+    issuer: 'Google · Coursera',
+    url: 'https://www.coursera.org/account/accomplishments/specialization/certificate/E8HPNTEHYV6D',
+  },
+  {
+    name: 'Google Business Intelligence',
+    issuer: 'Google · Coursera',
+    url: 'https://www.coursera.org/account/accomplishments/specialization/certificate/AEANZ22GC62Q',
+  },
+  {
+    name: 'Google Data Analytics',
+    issuer: 'Google · Coursera',
+    url: 'https://www.coursera.org/account/accomplishments/specialization/certificate/GMR7SNTLPAC5',
+  },
+  {
+    name: 'SQL for Data Science',
+    issuer: 'UC Davis · Coursera',
+    url: 'https://www.coursera.org/account/accomplishments/certificate/UVGVQB625CRV',
+  },
+  {
+    name: 'Work Smarter with Microsoft Excel',
+    issuer: 'Microsoft · Coursera · Honors',
+    url: 'https://www.coursera.org/account/accomplishments/certificate/GUU44YMJYSVC',
+  },
 ];
 ---
 <Base
@@ -78,13 +99,21 @@ const certs = [
       addressCountry: 'US',
     },
   })} />
-  <section class="py-16 md:py-24">
-    <div class="wrap grid md:grid-cols-[320px_1fr] gap-14 items-start">
+  <section class="py-20 md:py-28">
+    <div class="wrap grid md:grid-cols-[320px_1fr] gap-14 md:gap-20 items-start">
       <Reveal>
-        <img src="/images/headshot.jpg" alt="Wilber Perla" class="w-full max-w-[320px] aspect-[4/5] object-cover rounded-sm" width="320" height="400" />
+        <div class="md:sticky md:top-28">
+          <img
+            src="/images/headshot-cropped.jpg"
+            alt="Wilber Perla"
+            class="w-full max-w-[320px] aspect-[4/5] object-cover rounded-sm"
+            width="320"
+            height="400"
+          />
+        </div>
       </Reveal>
       <Reveal delay={120}>
-        <p class="mono-label mb-4">About</p>
+        <p class="mono-label mb-5">About</p>
         <h1 class="font-serif text-4xl md:text-[3.25rem] leading-[1.05] tracking-tighter mb-8">Hi, I'm Wilber.</h1>
         <div class="space-y-5 text-ink-muted max-w-prose leading-relaxed text-lg">
           <p>I'm Wilber Perla, a data analyst who turns fragmented systems into reporting people trust.</p>
@@ -100,9 +129,10 @@ const certs = [
     </div>
   </section>
 
-  <section class="rule-top py-20">
+  <section class="rule-top py-20 md:py-28">
     <div class="wrap">
-      <h2 class="font-serif text-3xl md:text-4xl mb-12">Experience</h2>
+      <p class="mono-label mb-4">Experience</p>
+      <h2 class="font-serif text-3xl md:text-5xl mb-14 tracking-tighter">Where I've worked</h2>
       <ol class="space-y-12">
         {roles.map((r) => (
           <li class="grid md:grid-cols-[220px_1fr] gap-6">
@@ -122,9 +152,10 @@ const certs = [
     </div>
   </section>
 
-  <section class="rule-top py-20">
+  <section class="rule-top py-20 md:py-28">
     <div class="wrap">
-      <h2 class="font-serif text-3xl md:text-4xl mb-12">Skills</h2>
+      <p class="mono-label mb-4">Toolkit</p>
+      <h2 class="font-serif text-3xl md:text-5xl mb-14 tracking-tighter">Skills</h2>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
         {skills.map((s) => (
           <div>
@@ -136,21 +167,56 @@ const certs = [
     </div>
   </section>
 
-  <section class="rule-top py-20">
+  <section class="rule-top py-20 md:py-28">
     <div class="wrap">
-      <h2 class="font-serif text-3xl md:text-4xl mb-8">Education & certifications</h2>
-      <div class="grid md:grid-cols-2 gap-10 text-ink-muted max-w-prose">
+      <p class="mono-label mb-4">Education</p>
+      <h2 class="font-serif text-3xl md:text-5xl mb-14 tracking-tighter">Farmingdale State College</h2>
+      <div class="grid md:grid-cols-[320px_1fr] gap-10 md:gap-20">
         <div>
-          <p class="mono-label mb-2">Education</p>
-          <p class="text-ink font-serif text-xl">Farmingdale State College</p>
-          <p>B.S. Business Analytics, Minor in Economics</p>
-          <p class="text-sm">Magna Cum Laude · Sigma Beta Delta Honor Society · 2× President's List · 4× Dean's List</p>
+          <p class="mono-label mb-2">2020 — 2024</p>
+          <p class="text-sm text-ink-muted">Long Island, NY</p>
         </div>
-        <div>
-          <p class="mono-label mb-2">Certifications</p>
-          <ul class="space-y-1">{certs.map((c) => <li>{c}</li>)}</ul>
+        <div class="max-w-prose">
+          <p class="text-ink font-serif text-2xl mb-3">B.S. Business Analytics</p>
+          <p class="text-ink-muted mb-4">Minor in Economics</p>
+          <p class="text-sm text-ink-muted leading-relaxed">Magna Cum Laude · Sigma Beta Delta Honor Society · 2× President's List · 4× Dean's List</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="rule-top py-20 md:py-28">
+    <div class="wrap">
+      <p class="mono-label mb-4">Certifications</p>
+      <h2 class="font-serif text-3xl md:text-5xl mb-14 tracking-tighter">Credentials</h2>
+      <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {certs.map((c) => (
+          <li>
+            <a
+              href={c.url}
+              target="_blank"
+              rel="noopener"
+              class="group relative block h-full p-6 border border-rule rounded-sm bg-bg-elev hover:border-ink hover:-translate-y-0.5 transition-all duration-200"
+            >
+              <p class="mono-label mb-3">{c.issuer}</p>
+              <p class="font-serif text-xl leading-snug pr-6 text-ink">{c.name}</p>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="absolute top-6 right-6 w-4 h-4 text-ink-subtle group-hover:text-ink transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 </Base>

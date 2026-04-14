@@ -4,8 +4,8 @@ test('home page loads with hero and featured project', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle(/Wilber Perla/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('dashboards');
-  await expect(page.getByRole('heading', { name: 'Featured' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Selected work' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'The one to read first' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Projects', exact: true })).toBeVisible();
 });
 
 test('about page renders bio and experience timeline', async ({ page }) => {

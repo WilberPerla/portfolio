@@ -15,12 +15,12 @@ const projects = (await getCollection('projects')).sort(
   <section class="py-20 md:py-28">
     <div class="wrap">
       <p class="mono-label mb-4">Selected work</p>
-      <h1 class="font-serif text-4xl md:text-5xl mb-4 tracking-tighter">{projects.length} projects.</h1>
-      <p class="text-ink-muted max-w-prose mb-12">Each project links out to its original Kaggle notebook, Tableau viz, or source. Click any card for a short case study.</p>
+      <h1 class="font-serif text-4xl md:text-6xl mb-6 tracking-tighter leading-[1.02]">{projects.length} projects.</h1>
+      <p class="text-ink-muted text-lg max-w-prose mb-14 leading-relaxed">Each project links out to its original Kaggle notebook, Tableau viz, or source. Click any card for a short case study.</p>
 
       <ProjectFilter />
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 md:gap-x-10 gap-y-14 md:gap-y-16">
         {projects.map((p) => <ProjectCard project={p} />)}
       </div>
     </div>
