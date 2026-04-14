@@ -18,6 +18,16 @@ const dateStr = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long
   description={tagline}
   type="article"
 >
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: title,
+    abstract: tagline,
+    author: { '@type': 'Person', name: 'Wilber Perla' },
+    datePublished: date.toISOString(),
+    keywords: tags.join(', '),
+    url: Astro.url.href,
+  })} />
   <article class="py-16 md:py-24">
     <div class="wrap max-w-[900px]">
       <a href="/projects" class="mono-label hover:text-ink transition-colors">← All projects</a>

@@ -55,6 +55,29 @@ const certs = [
   title="About"
   description="About Wilber Perla — data analyst, Magna Cum Laude B.S. Business Analytics, Farmingdale State College. Based in New York and Atlanta."
 >
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Wilber Perla',
+    jobTitle: 'Data Analyst',
+    email: 'mailto:wilberperla12@gmail.com',
+    url: 'https://wilberperla.netlify.app/about',
+    sameAs: [
+      'https://www.linkedin.com/in/wilber-perla-8a0ab9188/',
+      'https://github.com/WilberPerla',
+      'https://www.kaggle.com/wilberperla',
+      'https://public.tableau.com/app/profile/wilber.perla',
+    ],
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: 'Farmingdale State College',
+    },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'New York / Atlanta',
+      addressCountry: 'US',
+    },
+  })} />
   <section class="py-16 md:py-24">
     <div class="wrap grid md:grid-cols-[320px_1fr] gap-14 items-start">
       <Reveal>
