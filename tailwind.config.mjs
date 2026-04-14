@@ -8,7 +8,7 @@ export default {
         'bg-elev': '#ffffff',
         ink: '#0a0a0a',
         'ink-muted': '#525252',
-        'ink-subtle': '#a3a3a3',
+        'ink-subtle': '#6b6b6b',
         rule: '#e5e5e5',
         'accent-warm': '#8b5a2b',
       },
