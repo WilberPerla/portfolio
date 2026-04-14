@@ -1,0 +1,29 @@
+---
+interface Props {
+  url?: string;
+  title: string;
+  fallbackUrl?: string;
+}
+const { url, title, fallbackUrl } = Astro.props;
+const embedSrc = url ? `${url}${url.includes('?') ? '&' : '?'}:embed=y&:showVizHome=no&:tabs=no` : undefined;
+---
+{url ? (
+  <figure class="my-12">
+    <div class="relative w-full aspect-[16/10] border border-rule rounded-sm overflow-hidden bg-bg-elev">
+      <iframe
+        src={embedSrc}
+        title={`Tableau dashboard: ${title}`}
+        class="absolute inset-0 w-full h-full"
+        loading="lazy"
+        allowfullscreen
+      ></iframe>
+    </div>
+    <figcaption class="mono-label mt-3">Interactive dashboard · Tableau Public</figcaption>
+  </figure>
+) : (
+  <aside class="my-12 border border-rule rounded-sm p-8 bg-bg-elev">
+    <p class="mono-label mb-2">Live dashboard</p>
+    <p class="font-serif text-xl mb-4">{title}</p>
+    <a href={fallbackUrl ?? 'https://public.tableau.com/app/profile/wilber.perla'} class="inline-block border-b border-ink pb-0.5 text-sm font-medium" target="_blank" rel="noopener">View on Tableau Public →</a>
+  </aside>
+)}
