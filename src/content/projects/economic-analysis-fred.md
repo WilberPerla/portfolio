@@ -1,6 +1,5 @@
 ---
 title: "Economic Analysis via FRED API"
-slug: "economic-analysis-fred"
 date: 2023-06-07
 tagline: "Pulling live macroeconomic indicators from the Federal Reserve FRED API to track inflation, labor, and GDP trends in Python."
 cover:

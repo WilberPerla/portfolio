@@ -1,6 +1,5 @@
 ---
 title: "Waze User Churn Prediction"
-slug: "waze-churn"
 date: 2023-07-29
 tagline: "A predictive model identifying Waze users most likely to churn, so retention programs can reach them before they uninstall."
 cover:

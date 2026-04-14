@@ -1,6 +1,5 @@
 ---
 title: "Tableau Projects Repository"
-slug: "tableau-repository"
 date: 2022-11-09
 tagline: "An ongoing collection of interactive dashboards on Tableau Public, covering sales, demographics, and portfolio case studies."
 cover:

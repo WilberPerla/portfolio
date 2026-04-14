@@ -1,6 +1,5 @@
 ---
 title: "NYC Airbnb Market Analysis"
-slug: "nyc-airbnb"
 date: 2022-02-24
 tagline: "A graphical analysis of Airbnb pricing, availability, and host behavior across the five New York boroughs."
 cover:

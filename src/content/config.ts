@@ -5,9 +5,8 @@ const projects = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
-    slug: z.string(),
     date: z.date(),
-    tagline: z.string().max(140),
+    tagline: z.string().max(200),
     cover: z.object({
       palette: Palette,
       alt: z.string(),

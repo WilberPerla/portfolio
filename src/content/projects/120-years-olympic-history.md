@@ -1,6 +1,5 @@
 ---
 title: "Exploring 120 Years of Olympic History"
-slug: "120-years-olympic-history"
 date: 2021-03-17
 tagline: "An EDA of 271k athlete records across 120 years of the Games, uncovering how geopolitics, Title IX, and host-country advantage reshaped Olympic outcomes."
 cover:

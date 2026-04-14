@@ -1,6 +1,5 @@
 ---
 title: "Car Mileage: MLR and ANOVA"
-slug: "car-mileage-mlr"
 date: 2022-04-22
 tagline: "Multiple linear regression and ANOVA on the classic MPG dataset to model what actually drives fuel efficiency."
 cover:

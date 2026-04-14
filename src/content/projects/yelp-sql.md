@@ -1,6 +1,5 @@
 ---
 title: "Yelp SQL Profiling and Insights"
-slug: "yelp-sql"
 date: 2023-05-11
 tagline: "Profiling the Yelp dataset in pure SQL to extract business review insights without touching Python."
 cover:

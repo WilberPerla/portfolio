@@ -1,0 +1,88 @@
+---
+// Netlify Forms contact component. The form submits via fetch
+// to show an inline success state without a full page redirect.
+---
+<div id="contact-wrap" class="grid md:grid-cols-[1.3fr_1fr] gap-16">
+  <form
+    id="contact-form"
+    name="contact"
+    method="POST"
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+    class="space-y-5"
+  >
+    <input type="hidden" name="form-name" value="contact" />
+    <p class="hidden">
+      <label>Do not fill this out: <input name="bot-field" /></label>
+    </p>
+    <div>
+      <label for="cf-name" class="mono-label block mb-2">Name</label>
+      <input id="cf-name" name="name" type="text" required class="w-full bg-bg-elev border border-rule rounded-sm px-4 py-3 text-[15px]" autocomplete="name" />
+    </div>
+    <div>
+      <label for="cf-email" class="mono-label block mb-2">Email</label>
+      <input id="cf-email" name="email" type="email" required class="w-full bg-bg-elev border border-rule rounded-sm px-4 py-3 text-[15px]" autocomplete="email" />
+    </div>
+    <div>
+      <label for="cf-message" class="mono-label block mb-2">Message</label>
+      <textarea id="cf-message" name="message" rows="5" required class="w-full bg-bg-elev border border-rule rounded-sm px-4 py-3 text-[15px]"></textarea>
+    </div>
+    <div>
+      <button type="submit" class="btn">Send message →</button>
+    </div>
+    <p id="contact-error" class="text-sm text-[#8e524b] hidden" role="alert"></p>
+  </form>
+
+  <div class="pt-2">
+    <div class="mb-7">
+      <p class="mono-label mb-1">Email</p>
+      <a href="mailto:wilberperla12@gmail.com" class="border-b border-rule text-[15px]">wilberperla12@gmail.com</a>
+    </div>
+    <div class="mb-7">
+      <p class="mono-label mb-1">Location</p>
+      <p class="text-[15px]">New York, NY · Atlanta, GA</p>
+    </div>
+    <div>
+      <p class="mono-label mb-1">Elsewhere</p>
+      <ul class="text-[15px] space-y-1">
+        <li><a href="https://www.linkedin.com/in/wilber-perla-8a0ab9188/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/WilberPerla" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.kaggle.com/wilberperla" target="_blank" rel="noopener">Kaggle</a></li>
+        <li><a href="https://public.tableau.com/app/profile/wilber.perla" target="_blank" rel="noopener">Tableau Public</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<template id="contact-success">
+  <div role="status" aria-live="polite" class="border border-rule rounded-sm p-8 bg-bg-elev">
+    <p class="mono-label mb-2">Thank you</p>
+    <p class="font-serif text-2xl mb-3">Message received.</p>
+    <p class="text-ink-muted">I'll get back to you within a couple of business days.</p>
+  </div>
+</template>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const errorEl = document.getElementById('contact-error');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorEl?.classList.add('hidden');
+    const data = new FormData(form);
+    try {
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data as any).toString(),
+      });
+      if (!res.ok) throw new Error('Network error');
+      const tpl = document.getElementById('contact-success') as HTMLTemplateElement;
+      form.replaceWith(tpl.content.cloneNode(true));
+    } catch {
+      if (errorEl) {
+        errorEl.textContent = 'Something went wrong. Please email wilberperla12@gmail.com directly.';
+        errorEl.classList.remove('hidden');
+      }
+    }
+  });
+</script>
