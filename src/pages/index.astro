@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@layouts/Base.astro';
+import Hero from '@components/Hero.astro';
+import ProjectCard from '@components/ProjectCard.astro';
+import Reveal from '@components/Reveal.astro';
+import ContactForm from '@components/ContactForm.astro';
+
+const all = (await getCollection('projects')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const featured = all.find((p) => p.data.featured)!;
+const rest = all.filter((p) => p.slug !== featured.slug).slice(0, 6);
+---
+<Base
+  title="Wilber Perla"
+  description="Data analyst portfolio of Wilber Perla. SQL, Python, Tableau, Power BI. Based in New York and Atlanta."
+>
+  <Hero
+    label="Data Analyst · New York / Atlanta · Open to opportunities"
+    heading="I build the dashboards leadership actually reads."
+    subhead="I'm Wilber Perla, a data analyst working in SQL, Python, Tableau, and Power BI. Currently leading warranty analytics at Ingenico. Selected work below."
+  />
+
+  <section id="featured" class="rule-top py-24 md:py-28">
+    <div class="wrap">
+      <div class="flex items-baseline justify-between mb-12">
+        <h2 class="font-serif text-3xl md:text-4xl">Featured</h2>
+        <p class="mono-label">01 / 07</p>
+      </div>
+      <Reveal><ProjectCard project={featured} variant="featured" /></Reveal>
+    </div>
+  </section>
+
+  <section id="work" class="rule-top py-24 md:py-28">
+    <div class="wrap">
+      <div class="flex items-baseline justify-between mb-12">
+        <h2 class="font-serif text-3xl md:text-4xl">Selected work</h2>
+        <a href="/projects" class="text-sm text-ink-muted border-b border-ink-subtle pb-0.5">See all 7 projects →</a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12">
+        {rest.map((p) => <Reveal><ProjectCard project={p} /></Reveal>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="about-teaser" class="rule-top py-24 md:py-28">
+    <div class="wrap grid md:grid-cols-[1fr_1.3fr] gap-16 items-center">
+      <Reveal>
+        <img src="/images/headshot.jpg" alt="Wilber Perla headshot" class="w-full max-w-[320px] aspect-[4/5] object-cover rounded-sm" loading="lazy" width="320" height="400" />
+      </Reveal>
+      <Reveal delay={120}>
+        <p class="mono-label mb-4">About</p>
+        <h2 class="font-serif text-3xl md:text-[2.5rem] leading-tight max-w-[16ch] mb-6">I turn fragmented systems into reporting people trust.</h2>
+        <p class="text-ink-muted leading-relaxed mb-4 max-w-prose">At Ingenico I lead warranty analytics, rebuilding the reporting stack across SQL Server, SAP, Salesforce, IRP, and Power BI into a single source of truth that serves more than fifty global stakeholders.</p>
+        <a href="/about" class="inline-block border-b border-ink pb-0.5 text-sm font-medium">More about me →</a>
+      </Reveal>
+    </div>
+  </section>
+
+  <section id="contact" class="rule-top py-24 md:py-28">
+    <div class="wrap">
+      <div class="flex items-baseline justify-between mb-12">
+        <h2 class="font-serif text-3xl md:text-4xl">Get in touch</h2>
+        <p class="mono-label">Open to opportunities</p>
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+</Base>
