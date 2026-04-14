@@ -1,4 +1,5 @@
 ---
+import SocialIcons from '@components/SocialIcons.astro';
 const path = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 const links = [
@@ -24,12 +25,7 @@ const links = [
         </li>
       ))}
     </ul>
-    <ul class="hidden md:flex items-center gap-4 text-ink-subtle text-xs font-mono" aria-label="Profiles">
-      <li><a class="hover:text-ink transition-colors" href="https://www.linkedin.com/in/wilber-perla-8a0ab9188/" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a class="hover:text-ink transition-colors" href="https://github.com/WilberPerla" target="_blank" rel="noopener">GitHub</a></li>
-      <li><a class="hover:text-ink transition-colors" href="https://www.kaggle.com/wilberperla" target="_blank" rel="noopener">Kaggle</a></li>
-      <li><a class="hover:text-ink transition-colors" href="https://public.tableau.com/app/profile/wilber.perla" target="_blank" rel="noopener">Tableau</a></li>
-    </ul>
+    <SocialIcons class="hidden md:flex" size={18} />
     <button id="nav-toggle" class="md:hidden text-sm" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-panel">Menu</button>
   </div>
   <div id="nav-panel" class="md:hidden hidden border-t border-rule">
