@@ -24,6 +24,18 @@ const projects = defineCollection({
     }).default({}),
     featured: z.boolean().default(false),
     tableauEmbed: z.string().url().optional(),
+    // Case-study template opt-in (v2). Default keeps the existing layout.
+    // Note: NOT named "layout" because Astro reserves that key in MD frontmatter.
+    template: z.enum(['default', 'case-study']).default('default'),
+    impact: z.array(z.string()).optional(),
+    stats: z.array(z.object({ value: z.string(), label: z.string() })).optional(),
+    insights: z.array(z.object({ title: z.string(), body: z.string() })).optional(),
+    businessImpact: z.object({
+      audiences: z.array(z.string()).optional(),
+      decisions: z.array(z.string()).optional(),
+    }).optional(),
+    skills: z.array(z.string()).optional(),
+    closing: z.string().optional(),
   }),
 });
 

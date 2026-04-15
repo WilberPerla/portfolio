@@ -1,6 +1,7 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import ProjectLayout from '@layouts/ProjectLayout.astro';
+import CaseStudyLayout from '@layouts/CaseStudyLayout.astro';
 
 export async function getStaticPaths() {
   const projects = (await getCollection('projects')).sort(
@@ -27,7 +28,8 @@ interface Props {
 }
 const { project, prev, next } = Astro.props;
 const { Content } = await project.render();
+const Layout = project.data.template === 'case-study' ? CaseStudyLayout : ProjectLayout;
 ---
-<ProjectLayout project={project} prev={prev} next={next}>
+<Layout project={project} prev={prev} next={next}>
   <Content />
-</ProjectLayout>
+</Layout>

@@ -31,3 +31,6 @@ test-results/
 
 # Legacy archive (kept locally but not shipped or versioned)
 _legacy/
+
+# Local Netlify folder
+.netlify

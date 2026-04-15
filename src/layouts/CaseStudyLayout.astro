@@ -1,0 +1,418 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import ProjectCover from '@components/ProjectCover.astro';
+import TableauEmbed from '@components/TableauEmbed.astro';
+import { palettes } from '@lib/palettes';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  prev?: { slug: string; title: string } | null;
+  next?: { slug: string; title: string } | null;
+}
+const { project, prev, next } = Astro.props;
+const {
+  title,
+  tagline,
+  tags,
+  tools,
+  role,
+  timeline,
+  links,
+  cover,
+  date,
+  tableauEmbed,
+  impact,
+  stats,
+  insights,
+  businessImpact,
+  skills,
+  closing,
+} = project.data;
+const dateStr = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const yearStr = date.getFullYear();
+const accent = palettes[cover.palette];
+const accentGradient = `linear-gradient(135deg, ${accent.via} 0%, ${accent.to} 100%)`;
+const accentSoft = `linear-gradient(135deg, ${accent.from} 0%, ${accent.via} 100%)`;
+---
+<Base title={title} description={tagline} type="article">
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: title,
+    abstract: tagline,
+    author: { '@type': 'Person', name: 'Wilber Perla' },
+    datePublished: date.toISOString(),
+    keywords: tags.join(', '),
+    url: Astro.url.href,
+  })} />
+
+  <article>
+    {/* ============ HERO ============ */}
+    <section class="relative overflow-hidden">
+      {/* Decorative gradient wash */}
+      <div
+        class="absolute inset-0 -z-10 opacity-[0.07] pointer-events-none"
+        style={`background: ${accentGradient};`}
+        aria-hidden="true"
+      />
+      <div
+        class="absolute top-0 right-0 -z-10 w-[40vw] h-[40vw] max-w-[600px] max-h-[600px] rounded-full blur-3xl opacity-20 pointer-events-none"
+        style={`background: ${accentGradient};`}
+        aria-hidden="true"
+      />
+
+      <div class="wrap pt-12 md:pt-16 pb-16 md:pb-24">
+        <a href="/projects" class="mono-label inline-flex items-center gap-1.5 hover:text-ink transition-colors">
+          <span aria-hidden="true">←</span> All projects
+        </a>
+
+        <div class="mt-10 grid lg:grid-cols-[1.4fr_1fr] gap-12 lg:gap-20 items-start">
+          <header>
+            <p class="mono-label mb-5">
+              <span class="cs-eyebrow-accent" style={`background: ${accentGradient}; -webkit-background-clip: text; background-clip: text; color: transparent;`}>Case study</span>
+              <span class="text-ink-subtle"> · {yearStr} · {role}</span>
+            </p>
+            <h1 class="font-serif font-light text-[2.5rem] sm:text-5xl lg:text-[4rem] leading-[1.02] tracking-tightest mb-8">{title}</h1>
+            <p class="text-xl md:text-2xl text-ink-muted max-w-prose leading-[1.5] font-light">{tagline}</p>
+
+            {impact && impact.length > 0 && (
+              <ul class="mt-10 space-y-3.5 max-w-prose">
+                {impact.map((line) => (
+                  <li class="flex items-start gap-3.5 text-[1.0625rem] text-ink leading-[1.6]">
+                    <span class="cs-impact-bullet mt-[0.55rem] shrink-0" style={`background: ${accentGradient};`} aria-hidden="true" />
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <div class="mt-10 flex flex-wrap gap-2">{tags.map((t) => <span class="tag">{t}</span>)}</div>
+          </header>
+
+          <aside class="lg:pt-2">
+            <div class="cs-meta-card">
+              <div class="cs-meta-row">
+                <span class="mono-label">Date</span>
+                <span class="text-ink">{dateStr}</span>
+              </div>
+              <div class="cs-meta-row">
+                <span class="mono-label">Timeline</span>
+                <span class="text-ink">{timeline}</span>
+              </div>
+              <div class="cs-meta-row">
+                <span class="mono-label">Tools</span>
+                <span class="text-ink text-right">{tools.join(', ')}</span>
+              </div>
+              <div class="cs-meta-row">
+                <span class="mono-label">Source</span>
+                <span class="text-ink flex flex-col items-end gap-1">
+                  {links.kaggle && <a class="cs-link" target="_blank" rel="noopener" href={links.kaggle}>Kaggle ↗</a>}
+                  {links.github && <a class="cs-link" target="_blank" rel="noopener" href={links.github}>GitHub ↗</a>}
+                  {links.tableau && <a class="cs-link" target="_blank" rel="noopener" href={links.tableau}>Tableau ↗</a>}
+                  {links.external && <a class="cs-link" target="_blank" rel="noopener" href={links.external}>External ↗</a>}
+                </span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    {/* ============ COVER IMAGE ============ */}
+    <section class="wrap">
+      <ProjectCover
+        palette={cover.palette}
+        image={cover.image}
+        title={title}
+        alt={cover.alt}
+        class="aspect-[16/9] rounded-sm group"
+        loading="eager"
+      />
+    </section>
+
+    {/* ============ STAT STRIP ============ */}
+    {stats && stats.length > 0 && (
+      <section class="wrap mt-16 md:mt-24">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-px bg-rule border border-rule rounded-sm overflow-hidden">
+          {stats.map((s) => (
+            <div class="bg-bg-elev px-6 py-8 md:px-8 md:py-10">
+              <p class="font-serif font-light text-3xl md:text-[2.5rem] leading-none tracking-tight text-ink mb-3">{s.value}</p>
+              <p class="mono-label text-ink-subtle">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {/* ============ MAIN CONTENT (problem / approach via slot) ============ */}
+    <section class="wrap mt-20 md:mt-28">
+      <div class="max-w-[68ch] cs-prose">
+        <slot />
+      </div>
+    </section>
+
+    {/* ============ KEY INSIGHTS ============ */}
+    {insights && insights.length > 0 && (
+      <section class="wrap mt-20 md:mt-28">
+        <p class="mono-label mb-4">Key insights</p>
+        <h2 class="font-serif font-light text-3xl md:text-5xl tracking-tighter mb-12 max-w-[20ch]">What the data actually said.</h2>
+        <div class="grid md:grid-cols-2 gap-5 md:gap-6">
+          {insights.map((ins, i) => (
+            <article class="cs-insight-card group">
+              <div class="cs-insight-rule" style={`background: ${accentGradient};`} aria-hidden="true" />
+              <div class="cs-insight-body">
+                <p class="mono-label mb-3 text-ink-subtle">Insight {String(i + 1).padStart(2, '0')}</p>
+                <h3 class="font-serif text-xl md:text-[1.375rem] leading-snug tracking-tight text-ink mb-3">{ins.title}</h3>
+                <p class="text-ink-muted leading-relaxed">{ins.body}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {/* ============ BUSINESS IMPACT ============ */}
+    {businessImpact && (
+      <section class="wrap mt-20 md:mt-28">
+        <div class="grid lg:grid-cols-[1fr_1.5fr] gap-10 lg:gap-16">
+          <div>
+            <p class="mono-label mb-4">So what?</p>
+            <h2 class="font-serif font-light text-3xl md:text-5xl tracking-tighter">Who this serves.</h2>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-8 lg:gap-10">
+            {businessImpact.audiences && businessImpact.audiences.length > 0 && (
+              <div>
+                <p class="mono-label mb-4 text-ink-subtle">Audiences</p>
+                <ul class="space-y-3">
+                  {businessImpact.audiences.map((a) => (
+                    <li class="flex items-start gap-3 text-ink">
+                      <span class="cs-bullet-dot mt-[0.6rem] shrink-0" style={`background: ${accent.to};`} aria-hidden="true" />
+                      <span>{a}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {businessImpact.decisions && businessImpact.decisions.length > 0 && (
+              <div>
+                <p class="mono-label mb-4 text-ink-subtle">Decisions it supports</p>
+                <ul class="space-y-3">
+                  {businessImpact.decisions.map((d) => (
+                    <li class="flex items-start gap-3 text-ink">
+                      <span class="cs-bullet-dot mt-[0.6rem] shrink-0" style={`background: ${accent.to};`} aria-hidden="true" />
+                      <span>{d}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {/* ============ TOOLS & SKILLS ============ */}
+    <section class="wrap mt-20 md:mt-28">
+      <div class="grid lg:grid-cols-[1fr_1.5fr] gap-10 lg:gap-16">
+        <div>
+          <p class="mono-label mb-4">Toolkit</p>
+          <h2 class="font-serif font-light text-3xl md:text-5xl tracking-tighter">Tools and skills used.</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-8 lg:gap-10">
+          <div>
+            <p class="mono-label mb-4 text-ink-subtle">Tools</p>
+            <div class="flex flex-wrap gap-2">
+              {tools.map((t) => <span class="tag">{t}</span>)}
+            </div>
+          </div>
+          {skills && skills.length > 0 && (
+            <div>
+              <p class="mono-label mb-4 text-ink-subtle">Skills demonstrated</p>
+              <div class="flex flex-wrap gap-2">
+                {skills.map((s) => <span class="tag">{s}</span>)}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+
+    {/* ============ TABLEAU EMBED ============ */}
+    {(tableauEmbed || links.tableau) && (
+      <section class="wrap mt-20 md:mt-28">
+        <TableauEmbed url={tableauEmbed} fallbackUrl={links.tableau} title={title} />
+      </section>
+    )}
+
+    {/* ============ CLOSING ============ */}
+    {closing && (
+      <section class="wrap mt-20 md:mt-28">
+        <div class="relative max-w-[44ch]">
+          <div class="cs-closing-mark" style={`background: ${accentGradient};`} aria-hidden="true" />
+          <p class="font-serif font-light text-2xl md:text-[2rem] leading-[1.25] tracking-tight text-ink pl-6">{closing}</p>
+        </div>
+      </section>
+    )}
+
+    {/* ============ CTA ============ */}
+    <section class="wrap mt-20 md:mt-28 pb-16 md:pb-24">
+      <div class="cs-cta-card">
+        <div>
+          <p class="mono-label mb-2 text-ink-subtle">Read the source</p>
+          <p class="font-serif text-2xl md:text-3xl tracking-tight">See the full notebook.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          {links.kaggle && <a href={links.kaggle} class="btn" target="_blank" rel="noopener">Open on Kaggle ↗</a>}
+          {links.github && <a href={links.github} class="btn btn-alt" target="_blank" rel="noopener">View on GitHub ↗</a>}
+          {links.tableau && <a href={links.tableau} class="btn" target="_blank" rel="noopener">Open in Tableau ↗</a>}
+          {links.external && <a href={links.external} class="btn btn-alt" target="_blank" rel="noopener">External link ↗</a>}
+        </div>
+      </div>
+    </section>
+
+    {/* ============ PREV / NEXT ============ */}
+    <nav class="wrap pb-16 md:pb-24 border-t border-rule pt-10 flex items-center justify-between text-sm gap-4" aria-label="Project navigation">
+      {prev ? (
+        <a href={`/projects/${prev.slug}`} class="group max-w-[45%]">
+          <span class="mono-label block mb-1 text-ink-subtle">← Previous</span>
+          <span class="font-serif text-base md:text-lg group-hover:text-ink transition-colors">{prev.title}</span>
+        </a>
+      ) : <span />}
+      {next ? (
+        <a href={`/projects/${next.slug}`} class="group text-right ml-auto max-w-[45%]">
+          <span class="mono-label block mb-1 text-ink-subtle">Next →</span>
+          <span class="font-serif text-base md:text-lg group-hover:text-ink transition-colors">{next.title}</span>
+        </a>
+      ) : <span />}
+    </nav>
+  </article>
+</Base>
+
+<style is:global>
+  /* ===== Case Study layout primitives ===== */
+
+  .cs-impact-bullet {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.04);
+  }
+
+  .cs-bullet-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+  }
+
+  .cs-meta-card {
+    background: theme('colors.bg-elev');
+    border: 1px solid theme('colors.rule');
+    border-radius: 2px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03);
+  }
+  .cs-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    font-size: 0.875rem;
+    border-bottom: 1px solid theme('colors.rule');
+  }
+  .cs-meta-row:last-child { border-bottom: none; }
+
+  .cs-link {
+    border-bottom: 1px solid theme('colors.rule');
+    transition: border-color 0.15s ease;
+  }
+  .cs-link:hover { border-color: theme('colors.ink'); }
+
+  .cs-prose {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: theme('colors.ink');
+  }
+  .cs-prose h2 {
+    font-family: theme('fontFamily.serif');
+    font-weight: 300;
+    font-size: 2rem;
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+  .cs-prose h2:first-child { margin-top: 0; }
+  .cs-prose p {
+    margin-bottom: 1.25rem;
+    color: theme('colors.ink-muted');
+  }
+  .cs-prose ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin-bottom: 1.25rem;
+    color: theme('colors.ink-muted');
+  }
+  .cs-prose ol {
+    list-style: decimal;
+    padding-left: 1.25rem;
+    margin-bottom: 1.25rem;
+    color: theme('colors.ink-muted');
+  }
+  .cs-prose li { margin-bottom: 0.5rem; }
+  .cs-prose strong { color: theme('colors.ink'); font-weight: 500; }
+
+  .cs-insight-card {
+    position: relative;
+    background: theme('colors.bg-elev');
+    border: 1px solid theme('colors.rule');
+    border-radius: 2px;
+    overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .cs-insight-card:hover {
+    transform: translateY(-2px);
+    border-color: theme('colors.ink');
+    box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.18);
+  }
+  .cs-insight-rule {
+    height: 3px;
+    width: 100%;
+  }
+  .cs-insight-body {
+    padding: 1.75rem 1.75rem 2rem;
+  }
+
+  .cs-closing-mark {
+    position: absolute;
+    left: 0;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    width: 3px;
+    border-radius: 2px;
+  }
+
+  .cs-cta-card {
+    background: theme('colors.bg-elev');
+    border: 1px solid theme('colors.rule');
+    border-radius: 2px;
+    padding: 2rem 2.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  @media (min-width: 768px) {
+    .cs-cta-card {
+      flex-direction: row;
+      align-items: center;
+      padding: 2.5rem 3rem;
+    }
+  }
+
+  .cs-eyebrow-accent {
+    font-weight: 600;
+  }
+</style>
